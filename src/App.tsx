@@ -1,10 +1,10 @@
 
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { MapContainer, TileLayer, FeatureGroup, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, FeatureGroup, useMap } from 'react-leaflet';
 import { EditControl } from 'react-leaflet-draw';
 import { XMLParser, XMLBuilder } from 'fast-xml-parser';
-import L, { Layer } from 'leaflet';
+import L from 'leaflet';
 import 'leaflet-draw';
 import './App.css';
 
@@ -116,7 +116,7 @@ function App() {
                     newElement = { 'S421:RouteActionPoint': { ...common, routeActionPointID: idCounter } };
                 }
             } else if (layerType === 'polyline') {
-                const latlngs = layer.getLatLngs().map((p: L.LatLng) => `${p.lat.toFixed(6)} ${p.lng.toFixed(6)}`);
+                const latlngs = (layer.getLatLngs() as any[]).flat(Infinity).map((p: L.LatLng) => `${p.lat.toFixed(6)} ${p.lng.toFixed(6)}`);
                 const curveId = generateUniqueId('CV');
                 newElement = {
                     'S421:RouteWaypointLeg': {
@@ -160,7 +160,7 @@ function App() {
                     const { lat, lng } = layer.getLatLng();
                     element.geometry['S100:pointProperty']['S100:Point']['gml:pos'] = `${lat.toFixed(6)} ${lng.toFixed(6)}`;
                 } else if (layer instanceof L.Polyline) {
-                    const latlngs = layer.getLatLngs().map((p: L.LatLng) => `${p.lat.toFixed(6)} ${p.lng.toFixed(6)}`);
+                    const latlngs = (layer.getLatLngs() as any[]).flat(Infinity).map((p: L.LatLng) => `${p.lat.toFixed(6)} ${p.lng.toFixed(6)}`);
                     element.geometry['S100:curveProperty']['S100:Curve']['gml:segments']['gml:LineStringSegment']['gml:pos'] = latlngs;
                 }
             });
