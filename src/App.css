@@ -1,0 +1,49 @@
+
+#root {
+  font-family: sans-serif;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.controls {
+  padding: 10px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.controls label {
+  font-weight: bold;
+}
+
+.draw-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.map-container {
+  flex-grow: 1;
+  height: 100%;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+.popup-form label {
+  display: block;
+  margin-top: 5px;
+}
+
+.popup-form input {
+  width: 100%;
+  box-sizing: border-box;
+}
